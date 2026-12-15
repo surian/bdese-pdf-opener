@@ -1,25 +1,27 @@
 # BDESE – Ouvrir PDF natif
 
-Extension Chrome qui remplace la visionneuse PDF embarquée du site [bdese.editions-legislatives.fr](https://bdese.editions-legislatives.fr) par l'ouverture directe du fichier dans le lecteur PDF natif du navigateur.
+Extension Chrome qui remplace la visionneuse PDF embarquée de la plateforme BDESE ([bdese.lefebvre-dalloz.fr](https://bdese.lefebvre-dalloz.fr)) par l'ouverture directe du fichier dans le lecteur PDF natif du navigateur.
 
 ## Problème résolu
 
-Sur la plateforme BDESE d'Éditions Législatives, cliquer sur un document PDF ouvre une modale avec une visionneuse intégrée. Cette visionneuse est limitée et ne permet pas d'utiliser les fonctionnalités du lecteur PDF natif du navigateur.
+Sur la plateforme Smart BDESE (Lefebvre Dalloz / Éditions Législatives), cliquer sur un document PDF ouvre une modale avec une visionneuse intégrée (`react-pdf`). Cette visionneuse est limitée et ne permet pas d'utiliser les fonctionnalités du lecteur PDF natif du navigateur.
 
 ## Ce que fait l'extension
 
-Lorsque vous cliquez sur le bouton de téléchargement d'un document PDF :
+Lorsque vous cliquez sur un document PDF :
 
-1. L'extension intercepte le clic **avant** que le handler jQuery ne s'exécute
-2. Elle vérifie que le document est bien un PDF (via l'icône dans la ligne)
-3. Elle ouvre le fichier directement dans un **nouvel onglet** via l'URL de téléchargement direct
+1. L'extension intercepte le clic **avant** l'ouverture de la modale de prévisualisation
+2. Elle vérifie que le document est bien un PDF et récupère son identifiant
+3. Elle charge le PDF et l'ouvre directement dans un **nouvel onglet**
 
 Résultat : le PDF s'affiche dans le lecteur natif du navigateur, avec toutes ses fonctionnalités.
 
 ## Sites couverts
 
-- `https://bdes.editions-legislatives.fr/*`
-- `https://bdese.editions-legislatives.fr/*`
+- `https://bdese.lefebvre-dalloz.fr/*`
+- `https://bdes.lefebvre-dalloz.fr/*`
+- `https://bdes.editions-legislatives.fr/*` (ancienne plateforme)
+- `https://bdese.editions-legislatives.fr/*` (ancienne plateforme)
 
 ## Installation
 
